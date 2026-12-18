@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FitDost — BMI &amp; Fitness Planner | Sehat ka hisaab, simple</title>
+<meta name="description" content="FitDost calculates your BMI, daily calories, protein, water and a weekly workout plan — free, private, and everything stays in your browser.">
+<meta property="og:title" content="FitDost — BMI & Fitness Planner">
+<meta property="og:description" content="Sehat ka hisaab, simple. BMI, calories, macros, water, workout plan and a weight log.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4d33'/%3E%3Cpath d='M14 34h10l4-12 7 22 5-10h10' fill='none' stroke='%23c6e265' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="glow glow-a" aria-hidden="true"></div><div class="glow glow-b" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="hero reveal">
+    <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 36h11l4-13 8 24 5-11h16"/></svg></span>
+      <span>Fit<b>Dost</b></span><span class="pill">free · private · no sign-up</span></div>
+    <h1>Sehat ka hisaab,<br><em>bilkul simple.</em></h1>
+    <p class="sub">Apni height, weight aur goal daalo — BMI, roz ki calories, protein, paani aur poora hafta ka workout plan, sab ek jagah. Data sirf tumhare browser me rehta hai.</p>
+    <div class="presets" role="group" aria-label="Quick presets">
+      <button type="button" data-preset="student">🎓 Student</button>
+      <button type="button" data-preset="desk">💻 Desk job</button>
+      <button type="button" data-preset="gym">🏋️ Gym regular</button>
+      <button type="button" data-preset="runner">🏃 Runner</button>
+    </div>
+  </header>
+
+  <section class="card calc reveal" aria-labelledby="calcH">
+    <h2 id="calcH">1 · Tumhaari details</h2>
+    <div class="seg" role="group" aria-label="Gender">
+      <button type="button" id="gMale" class="on" aria-pressed="true">Male</button>
+      <button type="button" id="gFemale" aria-pressed="false">Female</button>
+    </div>
+    <div class="field"><label for="age">Age <b><span id="ageVal">24</span> saal</b></label>
+      <input id="age" type="range" min="12" max="90" value="24"></div>
+    <div class="field"><label for="height">Height <b><span id="heightVal">172</span> cm · <span id="heightFt">5′8″</span></b></label>
+      <input id="height" type="range" min="120" max="215" value="172"></div>
+    <div class="field"><label for="weight">Weight <b><span id="weightVal">68</span> kg</b></label>
+      <input id="weight" type="range" min="30" max="180" value="68"></div>
+    <div class="two">
+      <div><label class="lab" for="activity">Roz ki activity</label>
+        <select id="activity">
+          <option value="1.2">Baithna zyada (desk)</option>
+          <option value="1.375" selected>Halki activity (1–3 din)</option>
+          <option value="1.55">Medium (3–5 din)</option>
+          <option value="1.725">Heavy (6–7 din)</option>
+          <option value="1.9">Athlete level</option>
+        </select></div>
+      <div><label class="lab" for="goal">Goal</label>
+        <select id="goal">
+          <option value="-450">Weight kam karna</option>
+          <option value="0" selected>Fit rehna / maintain</option>
+          <option value="350">Muscle badhana</option>
+        </select></div>
+    </div>
+    <p class="note">BMI ek rough indicator hai, diagnosis nahi. Muscle zyada ho to BMI upar dikh sakta hai — doctor ki salah hamesha final.</p>
+  </section>
+
+  <section class="card result reveal" aria-labelledby="resH">
+    <h2 id="resH">2 · Tumhaara result</h2>
+    <div class="gaugeWrap">
+      <svg id="gauge" viewBox="0 0 300 170" role="img" aria-label="BMI gauge">
+        <path d="M30 150 A120 120 0 0 1 86 52" class="segPath s1"/>
+        <path d="M92 48 A120 120 0 0 1 190 36" class="segPath s2"/>
+        <path d="M196 38 A120 120 0 0 1 246 78" class="segPath s3"/>
+        <path d="M250 84 A120 120 0 0 1 270 150" class="segPath s4"/>
+        <line id="needle" x1="150" y1="150" x2="150" y2="58"/>
+        <circle cx="150" cy="150" r="10" class="hub"/>
+      </svg>
+      <div class="bmiBig"><span id="bmiNum">23.0</span><small>BMI</small></div>
+      <p class="cat" id="bmiCat">Healthy range ✅</p>
+      <p class="healthy" id="healthyRange"></p>
+    </div>
+    <div class="grid">
+      <div class="stat"><b id="calories">0</b><span>kcal / din (target)</span></div>
+      <div class="stat"><b id="bmr">0</b><span>BMR — rest me burn</span></div>
+      <div class="stat"><b id="water">0</b><span>litre paani / din</span></div>
+      <div class="stat"><b id="steps">0</b><span>steps ka target</span></div>
+    </div>
+    <h3 class="mini">Plate ka hisaab — roz ke macros</h3>
+    <div class="macro"><span>Protein <b id="proteinG"></b></span><div class="bar"><i id="proteinBar"></i></div></div>
+    <div class="macro"><span>Carbs <b id="carbsG"></b></span><div class="bar"><i id="carbsBar"></i></div></div>
+    <div class="macro"><span>Fats <b id="fatsG"></b></span><div class="bar"><i id="fatsBar"></i></div></div>
+    <button type="button" id="copyBtn" class="cta">📋 Mera plan copy karo</button>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card reveal" aria-labelledby="weekH">
+    <div class="row"><h2 id="weekH">3 · Hafte ka workout plan</h2><span class="pill" id="weekScore"></span></div>
+    <p class="note" id="planNote"></p>
+    <div id="week" class="week"></div>
+    <button type="button" id="resetWeek" class="ghost">Hafta reset karo</button>
+  </section>
+
+  <section class="card reveal" aria-labelledby="logH">
+    <h2 id="logH">4 · Weight log</h2>
+    <p class="note">Hafta me ek baar, subah khaali pet weight likho. Trend hi asli kahani hai, ek din ka number nahi.</p>
+    <form id="logForm" class="logForm">
+      <input id="logWeight" type="number" step="0.1" min="25" max="300" placeholder="Aaj ka weight (kg)" aria-label="Weight in kilograms" required>
+      <button type="submit">Add karo</button>
+    </form>
+    <div id="chart" class="chart" aria-live="polite"></div>
+    <ul id="logList" class="logList"></ul>
+  </section>
+
+  <footer>FitDost · estimates Mifflin–St Jeor formula se · data localStorage me, server par kuch nahi jaata 💚</footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
