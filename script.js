@@ -119,7 +119,7 @@ document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click"
 }));
 $("copyBtn").addEventListener("click",async()=>{
   const r=calc();
-  const text="💪 Mera FitDost plan\nBMI: "+r.bmi.toFixed(1)+" ("+r.cat+")\nCalories: "+fmt(r.target)+" kcal/din\nProtein: "+r.protein+" g/din\nPaani: "+r.water+" litre/din\nPlan: "+$("goal").selectedOptions[0].textContent;
+  const text="💪 Mera VitalFit plan\nBMI: "+r.bmi.toFixed(1)+" ("+r.cat+")\nCalories: "+fmt(r.target)+" kcal/din\nProtein: "+r.protein+" g/din\nPaani: "+r.water+" litre/din\nPlan: "+$("goal").selectedOptions[0].textContent;
   try{await navigator.clipboard.writeText(text);$("toast").textContent="Copy ho gaya! Kahin bhi paste kar do 📋";}
   catch(e){$("toast").textContent=text;}
 });

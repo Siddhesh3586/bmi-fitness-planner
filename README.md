@@ -1,4 +1,4 @@
-# FitDost — BMI & Fitness Planner
+# VitalFit — BMI & Fitness Planner
 
 Sehat ka hisaab, simple. A mobile-first fitness planner in Hinglish.
 
