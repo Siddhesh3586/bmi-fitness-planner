@@ -86,3 +86,166 @@ select:focus,input:focus-visible,button:focus-visible{outline:3px solid rgba(198
 .delta{font-weight:800}.down{color:var(--green)}.up{color:#b0552f}
 footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:28px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+/* ============================================================
+   UNIQUE IDENTITY OVERRIDE — Batch 9: "Gym Chalkboard"
+   Matte dark-green chalkboard, chalk-white writing, lime +
+   yellow chalk accents, dashed chalk borders, rep tally marks,
+   big condensed numbers, small radii. No gradients-as-identity,
+   no pills, no glow blobs. Features/IDs/markup untouched.
+   ============================================================ */
+:root{
+  --board:#14201a;--board-2:#1a2b21;--board-3:#0f1a13;
+  --chalk:#f4f1e6;--chalk-dim:#c9d2c3;--chalk-faint:rgba(244,241,230,.55);
+  --chalk-lime:#b8e356;--chalk-yellow:#ffd94d;--chalk-orange:#ff9a5c;--chalk-blue:#8ecae6;
+  --bg:var(--board);--card:var(--board-2);--ink:var(--chalk);--muted:var(--chalk-dim);
+  --green:var(--chalk-lime);--lime:var(--chalk-lime);--orange:var(--chalk-orange);
+  --line:rgba(244,241,230,.45);
+}
+body{
+  background:
+    radial-gradient(420px 200px at 12% 6%,rgba(244,241,230,.055),transparent 70%),
+    radial-gradient(520px 260px at 88% 42%,rgba(244,241,230,.045),transparent 70%),
+    radial-gradient(380px 220px at 30% 88%,rgba(184,227,86,.05),transparent 70%),
+    repeating-linear-gradient(0deg,rgba(244,241,230,.035) 0 1px,transparent 1px 44px),
+    repeating-linear-gradient(90deg,rgba(244,241,230,.03) 0 1px,transparent 1px 44px),
+    var(--board);
+  color:var(--chalk);
+}
+::selection{background:var(--chalk-yellow);color:var(--board-3)}
+.grain{opacity:.16;mix-blend-mode:normal}
+.glow{display:none}
+/* Content is visible by default; GSAP alone sets entrance states. */
+.reveal{opacity:1;transform:none;animation:none}
+
+/* --- chalk typography --- */
+h1,h2,.bmiBig,.stat b,.field label b,.cat{
+  font-family:"Avenir Next Condensed","Arial Narrow","Liberation Sans Narrow",system-ui,sans-serif;
+}
+h1{font-weight:800;letter-spacing:.005em;text-transform:uppercase;text-shadow:1px 1px 0 rgba(244,241,230,.14)}
+h1 em{color:var(--chalk-yellow);background:none;border-bottom:4px dashed var(--chalk-lime);padding-bottom:2px}
+h2{text-transform:uppercase;letter-spacing:.06em;font-size:23px;border-bottom:2px dashed var(--chalk-faint);padding-bottom:9px}
+.sub,.note,.healthy,footer{color:var(--chalk-dim)}
+.brand{font-weight:800;letter-spacing:.02em}
+.brand b{color:var(--chalk-lime)}
+.logo{background:var(--board-3);border:2px dashed var(--chalk-lime);border-radius:6px;box-shadow:none}
+.logo svg{stroke:var(--chalk-lime)}
+.pill{background:transparent;color:var(--chalk-yellow);border:1.5px dashed var(--chalk-yellow);border-radius:3px;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+
+/* --- chalk-outlined panels with tally-mark strip --- */
+.card{
+  background:
+    repeating-linear-gradient(0deg,rgba(244,241,230,.025) 0 1px,transparent 1px 36px),
+    var(--board-2);
+  border:2px dashed var(--chalk-faint);border-radius:6px;
+  box-shadow:5px 5px 0 rgba(0,0,0,.28);
+}
+.card::before{display:none;animation:none}
+.card::after{
+  content:"";position:absolute;left:16px;right:16px;bottom:9px;height:11px;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(90deg,var(--chalk) 0 2px,transparent 2px 9px);
+  -webkit-mask-image:linear-gradient(90deg,#000 0 92px,transparent 92px);
+          mask-image:linear-gradient(90deg,#000 0 92px,transparent 92px);
+}
+.card{padding-bottom:34px}
+
+/* --- buttons: chalk rectangles, not pills --- */
+.presets button,.ghost{
+  background:rgba(15,26,19,.55);color:var(--chalk);
+  border:1.5px dashed var(--chalk-faint);border-radius:4px;
+}
+.presets button:hover,.ghost:hover{border-color:var(--chalk-lime);color:var(--chalk-lime);transform:translateY(-2px) rotate(-.8deg)}
+.presets button:active{transform:scale(.95)}
+.cta{
+  background:var(--chalk-yellow);color:var(--board-3);border:2px dashed var(--board-3);
+  border-radius:4px;box-shadow:4px 4px 0 rgba(184,227,86,.55);text-transform:uppercase;letter-spacing:.04em;
+}
+.cta:hover{transform:translateY(-2px) rotate(-.4deg)}
+.toast{color:var(--chalk-lime)}
+
+/* --- calculator controls --- */
+.seg{background:var(--board-3);border:1.5px dashed var(--chalk-faint);border-radius:5px}
+.seg button{color:var(--chalk-dim);border-radius:3px;text-transform:uppercase;letter-spacing:.06em}
+.seg button.on{background:var(--chalk-lime);color:var(--board-3);box-shadow:none}
+.field label b{color:var(--chalk-yellow);font-size:19px}
+input[type=range]{
+  height:12px;border-radius:2px;border:1px solid var(--chalk-faint);
+  background:
+    repeating-linear-gradient(90deg,rgba(244,241,230,.5) 0 2px,transparent 2px 14px),
+    var(--board-3);
+}
+input[type=range]::-webkit-slider-thumb{
+  width:26px;height:26px;border-radius:4px;background:var(--chalk-yellow);
+  border:3px solid var(--board-3);box-shadow:0 0 0 2px var(--chalk-yellow);transform:rotate(-4deg);
+}
+input[type=range]::-webkit-slider-thumb:active{transform:rotate(-4deg) scale(1.15)}
+input[type=range]::-moz-range-thumb{
+  width:20px;height:20px;border-radius:4px;background:var(--chalk-yellow);
+  border:3px solid var(--board-3);box-shadow:0 0 0 2px var(--chalk-yellow);
+}
+select,input[type=number]{
+  background:var(--board-3);color:var(--chalk);
+  border:1.5px dashed var(--chalk-faint);border-radius:4px;
+}
+select:focus,input:focus-visible,button:focus-visible{outline:3px solid var(--chalk-yellow);outline-offset:2px}
+
+/* --- result: chalk gauge + stamped numbers --- */
+.s1{stroke:var(--chalk-blue)}.s2{stroke:var(--chalk-lime)}.s3{stroke:var(--chalk-yellow)}.s4{stroke:var(--chalk-orange)}
+#needle{stroke:var(--chalk)}
+.hub{fill:var(--chalk-yellow)}
+.bmiBig{color:var(--chalk);font-size:clamp(52px,14vw,68px);letter-spacing:.01em;text-shadow:2px 2px 0 rgba(184,227,86,.35)}
+.bmiBig small{color:var(--chalk-yellow);letter-spacing:.34em}
+.cat{color:var(--chalk-lime);font-size:22px;letter-spacing:.03em;text-transform:uppercase}
+.stat{
+  background:rgba(15,26,19,.6);border:1.5px dashed var(--chalk-faint);border-radius:4px;
+}
+.stat:nth-child(odd){transform:rotate(-1.1deg)}
+.stat:nth-child(even){transform:rotate(1deg)}
+.stat:hover{transform:rotate(0deg) translateY(-3px)}
+.stat b{font-size:31px;color:var(--chalk-lime);letter-spacing:.01em}
+.stat:nth-child(even) b{color:var(--chalk-yellow)}
+.stat span{color:var(--chalk-dim);text-transform:uppercase;letter-spacing:.07em;font-size:11px}
+.mini{text-transform:uppercase;letter-spacing:.06em;color:var(--chalk-yellow)}
+.macro span{color:var(--chalk)}
+.bar{background:var(--board-3);border:1px dashed var(--chalk-faint);border-radius:2px}
+.bar i{border-radius:0;background-image:repeating-linear-gradient(45deg,rgba(20,32,26,.22) 0 5px,transparent 5px 10px)}
+#proteinBar{background-color:var(--chalk-lime)}
+#carbsBar{background-color:var(--chalk-yellow)}
+#fatsBar{background-color:var(--chalk-orange)}
+
+/* --- week plan: chalk rows, tally checkbox --- */
+.day{
+  background:rgba(15,26,19,.55);color:var(--chalk);
+  border:1.5px dashed var(--chalk-faint);border-radius:4px;
+}
+.day:hover{border-color:var(--chalk-lime);transform:translateX(4px) rotate(-.3deg)}
+.day small{color:var(--chalk-dim)}
+.day .box{border:2px dashed var(--chalk-faint);border-radius:3px}
+.day.done{background:rgba(184,227,86,.13);border-color:var(--chalk-lime)}
+.day.done .box{background:var(--chalk-lime);border-color:var(--chalk-lime);color:var(--board-3)}
+.day .tag{background:transparent;border:1.5px dashed var(--chalk-yellow);color:var(--chalk-yellow);border-radius:3px;text-transform:uppercase;letter-spacing:.05em}
+
+/* --- weight log --- */
+.logForm button{background:var(--chalk-lime);color:var(--board-3);border:2px dashed var(--board-3);border-radius:4px;text-transform:uppercase;letter-spacing:.04em}
+.empty{background:rgba(15,26,19,.55);border:1.5px dashed var(--chalk-faint);border-radius:4px;color:var(--chalk-dim)}
+.chart polyline{stroke:var(--chalk-lime)}
+.chart circle{fill:var(--chalk-yellow);stroke:var(--board-3)}
+.chart text{fill:var(--chalk)}
+.logList li{background:rgba(15,26,19,.55);border:1.5px dashed var(--chalk-faint);border-radius:4px}
+.logList b{color:var(--chalk-lime)}
+.logList span{color:var(--chalk-dim)}
+.logList button{color:var(--chalk-orange)}
+.down{color:var(--chalk-lime)}.up{color:var(--chalk-orange)}
+footer::before{
+  content:"";display:block;width:110px;height:13px;margin:0 auto 12px;opacity:.55;
+  background:repeating-linear-gradient(90deg,var(--chalk) 0 2px,transparent 2px 10px);
+}
+@media(max-width:420px){
+  .wrap{padding:22px 14px 36px}
+  .card{padding:19px 16px 32px}
+  .pill{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .stat:nth-child(odd),.stat:nth-child(even){transform:none}
+}
